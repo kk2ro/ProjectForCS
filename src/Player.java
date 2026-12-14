@@ -36,4 +36,11 @@ public class Player {
     public void deductBalance(double amount) {
         balance -= amount;
     }
+
+    public void setZero(){
+        if (calcIntoxication()) {
+            balance = 0.0;
+            intoxicationLevel = 0.0;
+        }
+    }
 }

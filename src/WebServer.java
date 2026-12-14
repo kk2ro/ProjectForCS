@@ -49,7 +49,8 @@ public class WebServer {
             }
             player1.increaseIntoxicationLevel(drink.getIntoxicationIncrease());
             if(player1.calcIntoxication()){
-                reply(ex, "You died.");
+                player1.setZero();
+                reply(ex, "You died. Your funds were siezed by the IRS and your family is now in generational debt. Congratulations.");
             } else {
                 reply(ex, "You are still alive.");
             }

@@ -10,8 +10,8 @@ public class Casino {
     private static final double DICE_HIGH_LOW_MULTIPLIER = 1.25;
     private static final double DICE_SEVEN_MULTIPLIER = 5.0;
 
-    private static final int SECRET_LOSS_NUM = 18;
-    private static final int SECRET_LOSS_CHANCE = 25;
+    private static final int SECRET_LOSS_NUM = 8;
+    private static final int SECRET_LOSS_CHANCE = 10;
     private static final String SECRET_LOSS_MESSAGE = "The house always wins. It's better if you didn't try again.";
 
     private static final Set<Integer> RED_NUMBERS = Set.of(1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36);
