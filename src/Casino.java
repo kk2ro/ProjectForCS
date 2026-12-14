@@ -14,10 +14,17 @@ public class Casino {
     private static final int SECRET_LOSS_CHANCE = 10;
     private static final String SECRET_LOSS_MESSAGE = "The house always wins. It's better if you didn't try again.";
 
+    private static final int REVERSED_STRING = 6;
+    private static final int REVERSED_STRING_CHANCE = 10;
+
     private static final Set<Integer> RED_NUMBERS = Set.of(1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36);
 
     private static boolean rigged() {
         return RNG.nextInt(SECRET_LOSS_CHANCE) == SECRET_LOSS_NUM;
+    }
+
+    private static boolean reversed(){
+        return RNG.nextInt(REVERSED_STRING_CHANCE) == REVERSED_STRING;
     }
 
     public static String playRoulette(Player player, double betAmount, int bet) {
@@ -117,7 +124,16 @@ public class Casino {
     }
 
     private static String winMessage(Player player, double amount) {
-        return "Congratulations! You just won $" + money(amount) + " and you now have $" + money(player.getBalance()) + " in your account!";
+        String message = "Congratulations! You just won $" + money(amount) + " and you now have $" + money(player.getBalance()) + " in your account!";
+        String reversedMessage = "";
+        if(reversed()){
+            for(int i = 0; i < message.length(); i++){
+                reversedMessage = message.charAt(i) + reversedMessage;
+            }
+            return reversedMessage;
+        } else{
+            return message;
+        }
     }
 
     private static String lossMessage(Player player) {
