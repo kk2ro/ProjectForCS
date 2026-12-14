@@ -1,0 +1,57 @@
+1. JAVA 
+Bar class:
+Constructor which allows the program to create alcoholic drinks that have different names and intoxication levels (instance variables),
+intoxication levels which affect a player object's intoxication level.
+This class also contains two accessor methods with access a Bar object's intoxication level or name of object.
+
+Casino class:
+This class does not contain a constructor, but rather it includes many class variables which define the win multiplier if a user wins.
+This class includes three major methods, one for playing a game of roulette, one for playing a game of dice rolls, and one for playing
+a game of coin flips. There is also a little easter egg, which is a variable that contains a secret loss message, and this loss message
+has a 1/25 chance of happening, giving a chance for any of the games to be "rigged." 
+each of these games also utilize a lot of random chance (such as what color or number roulette lands on, whether the coin lands on heads
+or tails, or what value the two "dice" total to), and we used the Random class to create these random chances.
+These games also take a Player object as the parameter (in order to modify the player's account balance), a double betAmount 
+(which is deducted from the player's balance, and is also used to calculate the winnings if the player wins), and an int bet
+(which determines which choice the player picks when playing one of the games, since there are multiple options on what the user can
+choose when betting.)
+The method betValidator just checks to make sure that the player does not bet $0 or below, or that the bet does not exceed the player's
+balance.
+The method money just returns the account balance as a fromatted string with commas after every 3 numbers.
+The method winMessage just returns a string that tells the user that they won.
+The method lossMessage is the standard loss message (not the 1/25 rigged one) just returns a string that tells the user that they lost.
+
+Player class:
+contains the constructor for the player object that stores the players balance and intoxication level. 
+It also contains methods to inrease and decrease both the balance and the intoxication level. 
+Also has getter methods to get the players balance and the intoxication level to use them later.
+And the other method (calcIntoxication()) is just used to determine if the player is dead or not. 
+
+Webserver class:
+*It has one static player1 and a barMenu map from drink name to Bar. Everyone shares the same balance because the server only stores one player in the server memory.
+And it resets when the server is restarted.
+*main creates the HttpServer on port 8000. createContext("/", serverFile) handles any normal page request, and the api paths are registered seperatly. 
+the server picks the most specific path match, so /api/deposit goes to the deposit handler.
+*api(...) runs the handler, and if a NumberFormatEsception is thrown, replies "enter a valid number". Any other exception replies "something went wrong".
+ApiHandler allows handlers to throw the exceptions. 
+*param pulls one value out of the urls query string. number calls param, converts the value to a double and rejects Nan and infinity.
+*reply builds the json and sends it. serveFile finds the requested file inside frontend, and the startsWith(base) check stops someone from asking for files outside 
+that folder. returns 404 if the file is not found. contentType picks the right type from the file extensions and sendBytes writes the response. 
+
+
+2. JAVASCRIPT
+*callJava(url) sends the requests to the server with fetch, converts the json reply, and calls showState. if something fails then it shows "could not reach the server".
+*showState(data) saves the balance in currentBalance, then fills in the balance text, the intoxication number, the meter width and the message. every if() checks if 
+elements exist because not every page has every element.
+*betValue() reads the bet input. setBet and maxBet fill it in (maxBet uses the currentBalance, rounded down to cents).
+*deposit, drink, playCoinFlip, diceRoll, and playRoulette each build a url with encodedURIComponent and passes it to callJava.
+*callJava('/api/state'), runs on every page load so the balance appears right away.
+
+
+3. HTML
+
+
+
+4. CSS
+
+

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bar</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="main.html">Casino of Doom and Despair</a>
+        <p class="balanceStatus">Balance <strong>$<span id="balance">0.0</span> </strong></p>
+    </header>
+    <main>
+        <h1>The bar</h1>
+        <p class="lead">Intoxication: <span id="intoxication">0</span> / 100</p>
+        <div class="meter"><div id="intoxBar"></div></div>
+        <div class="choices">
+            <button onclick="drink('vodka')">Vodka</button>
+            <button onclick="drink('whiskey')">Whiskey</button>
+            <button onclick="drink('rum')">Rum</button>
+            <button onclick="drink('red wine')">Red wine</button>
+            <button onclick="drink('white wine')">White wine</button>
+            <button onclick="drink('beer')">Beer</button>
+        </div>
+        <p id="message"></p>
+        <a class="back" href="main.html">&larr; Leave the bar</a>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

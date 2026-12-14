@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="main.css">
+    <title>Roulette</title>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="main.html">Casino of Doom and Despair</a>
+        <p class="balanceStatus">Balance <strong>$<span id="balance">0.0</span> </strong></p>
+    </header>
+    <main>
+        <h1>Roulette</h1>
+        <p class="lead">Even, odd, red or black.</p>
+        <div class="bet-row">
+            <input id="betAmount" type="number" min="0" step="any" placeholder="Bet amount">
+        </div>
+        <div class="chips">
+            <button onclick="setBet(5)">$5</button>
+            <button onclick="setBet(10)">$10</button>
+            <button onclick="setBet(25)">$25</button>
+            <button onclick="setBet(50)">$50</button>
+            <button onclick="maxBet()">All in</button>
+        </div>
+        <div class="choices">
+            <button onclick="playRoulette(1)">Even</button>
+            <button onclick="playRoulette(2)">Odd</button>
+            <button class="red" onclick="playRoulette(3)">Red</button>
+            <button class="black" onclick="playRoulette(4)">Black</button>
+            <button class="green" onclick="playRoulette(5)">Green</button>
+        </div>
+        <p id="message"></p>
+        <a class="back" href="games.html">&larr; Back to games</a>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

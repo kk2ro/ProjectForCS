@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="windth=device-width, initial-sacle=1">
+    <link rel="stylesheet" href="main.css">
+    <title>Deposit</title>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="main.html">Casino of Doom and Despair</a>
+        <p class="balanceStatus">Balance <strong>$<span id="balance">0.0</span></strong></p>
+    </header>
+    <main>
+        <h1>Deposit Money</h1>
+        <p class="lead">Enter an amount to add to your balance.</p>
+        <div class="bet-row">
+            <input id="depositAmount" type="number" min="0" step="any" placeholder="Amount">
+            <button class="primary" onclick="deposit()">Deposit</button>
+        </div>
+        <p id="message"></p>
+        <a class="back" href="main.html">&larr; Back to main manu</a>
+    </main>
+    <script src="script.js"></script>
+</body>>
+</html>
