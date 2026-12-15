@@ -1,4 +1,5 @@
-1. JAVA 
+1. JAVA
+
 Bar class:
 Constructor which allows the program to create alcoholic drinks that have different names and intoxication levels (instance variables),
 intoxication levels which affect a player object's intoxication level.
@@ -46,12 +47,3 @@ elements exist because not every page has every element.
 *betValue() reads the bet input. setBet and maxBet fill it in (maxBet uses the currentBalance, rounded down to cents).
 *deposit, drink, playCoinFlip, diceRoll, and playRoulette each build a url with encodedURIComponent and passes it to callJava.
 *callJava('/api/state'), runs on every page load so the balance appears right away.
-
-
-3. HTML
-
-
-
-4. CSS
-
-
